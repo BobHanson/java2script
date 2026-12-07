@@ -380,7 +380,7 @@ public class JSImagekit implements ImageConsumer {
 			@Override
 			public void accept(Object result) {
 				try {
-					Map<String, Object> info = null;
+					Map<String, Object> info = null, info1 = null;
 					info = (Map<String, Object>) JSON.parse((String) result);
 					if (trackType != null) {
 						info = (Map<String, Object>) info.get("media");

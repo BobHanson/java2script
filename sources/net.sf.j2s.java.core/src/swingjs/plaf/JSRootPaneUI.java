@@ -59,9 +59,11 @@ public class JSRootPaneUI extends JSLightweightUI {
 	@SuppressWarnings("unused")
 	@Override
 	protected void setInnerComponentBounds(int width, int height) {
-		boolean isResizable = true;
 		try{
-			isResizable = ((JFrame)jc.getParent()).isResizable();
+			JSWindowUI ui = ((JSWindowUI)((JComponent) jc.getParent()).秘getUI());
+			if (ui.isPopup)
+				return;
+			boolean isResizable = ((JFrame)jc.getParent()).isResizable();
 			if (isResizable) {
 				Resizer resizer = jc.getFrameViewer().getResizer();
 				if (resizer != null)

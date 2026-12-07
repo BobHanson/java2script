@@ -576,6 +576,16 @@ public abstract class Component implements ImageObserver/*
 		return changeSupportLock;
 	}
 
+
+	/**
+	 * SwingJS set true in Window.pack() but only before shown.
+	 * But after showing, this can be set false and then never set true.
+	 * 
+	 * Use isValid() instead
+	 */
+	@Deprecated 
+	protected boolean isPacked = false;
+
 	// /*
 	// * Returns the acc this component was constructed with.
 	// */
@@ -586,7 +596,6 @@ public abstract class Component implements ImageObserver/*
 	// return acc;
 	// }
 	//
-	protected boolean isPacked = false;
 
 	/**
 	 * Pseudoparameter for direct Geometry API (setLocation, setBounds setSize to

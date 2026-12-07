@@ -258,6 +258,11 @@ public class Window extends JComponent {
 	boolean syncLWRequests = false;
 	protected transient boolean beforeFirstShow = true;
 
+	@Override
+	public boolean isDisplayable() { 
+		return ui != null && (isValid() || 秘getUI().isDisplayable());
+	}
+
 	/**
 	 * Frames will be connected, but Java "peer" is not established until a frame is actually connected
 	 * and visible
@@ -777,9 +782,9 @@ public class Window extends JComponent {
 			addNotify();
 		}
 		if (beforeFirstShow) {
+			// BH: not useful after showing! use isValid()
 			isPacked = true;
 		}
-
 		repackContainer();
 	}
 

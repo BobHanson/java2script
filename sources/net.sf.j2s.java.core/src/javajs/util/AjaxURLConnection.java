@@ -571,7 +571,7 @@ public class AjaxURLConnection extends HttpURLConnection {
 		if (getRequestMethod().equals("POST")) {
 			key += (postOut != null ? postOut.hashCode() : 0) | (getBytesOut() != null ? getBytesOut().hashCode() : 0);
 		}
-		return key;
+		return getRequestMethod() + ":" + key;
 	}
 
 	@SuppressWarnings("unused")
