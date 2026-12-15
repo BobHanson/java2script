@@ -1563,7 +1563,7 @@ public class JSGraphics2D implements JSGraphicsUtils.JSGraphicsInterface,
 		if (isFull) {
 			i0 = 0;
 			unclipping = false;
-			while (Context2D.getSavedLevel(ctx) >= 0) {
+			while (Context2D.getSavedLevel(ctx) > 0) {
 				setState(Context2D.pop(ctx));
 				ctx.restore();
 			}

@@ -339,40 +339,12 @@ public class RepaintManager {
 	 * @see #removeInvalidComponent
 	 */
 	public synchronized void addInvalidComponent(JComponent invalidComponent) {
-		Component validateRoot = null;
-
-		//System.out.println("RM addInvalidComponent " + invalidComponent);
-		/*
-		 * Find the first JComponent ancestor of this component whose
-		 * isValidateRoot() method returns true.
-		 */
-		for (Component c = invalidComponent; c != null; c = c.getParent()) {
-			if ((c instanceof CellRendererPane)
-			// SwingJS || c.getPeer() == null
-			) {
-				//System.out.println("RM noParent");
-				return;
-			}
-			if (isStandardJComponent(c) && (((JComponent) c).isValidateRoot())) {
-				validateRoot = c;
-				break;
-			}
-		}
-
-		/*
-		 * There's no validateRoot to apply validate to, so we're done.
-		 */
-		if (validateRoot == null) {
-			//System.out.println("RM noValidateRoot");
-			return;
-		}
-
-		//System.out.println("RM validateRoot = " + validateRoot);
-		/*
-		 * If the validateRoot and all of its ancestors aren't visible then we don't
-		 * do anything. While we're walking up the tree we find the root Window or
-		 * Applet.
-		 */
+		Component validateRoot = SwingUtilities.getValidateRoot(invalidComponent,  true);
+// previously		/*
+//		 * If the validateRoot and all of its ancestors aren't visible then we don't
+//		 * do anything. While we're walking up the tree we find the root Window or
+//		 * Applet.
+//		 */
 		Component root = null;
 
 		for (Component c = validateRoot; c != null; c = c.getParent()) {

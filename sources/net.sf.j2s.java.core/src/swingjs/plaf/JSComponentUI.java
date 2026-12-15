@@ -544,7 +544,7 @@ public class JSComponentUI extends ComponentUI
 	protected int currentGap = Integer.MAX_VALUE;
 
 	/**
-	 * the scroller for a text area
+	 * the scroller for a text area or list
 	 */
 	protected JSScrollPaneUI scrollPaneUI;
 

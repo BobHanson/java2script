@@ -2358,7 +2358,7 @@ public abstract class Component implements ImageObserver/*
 	 * @see #isDisplayable
 	 * @since 1.2
 	 */
-	public boolean isLightweight() {
+	public final boolean isLightweight() {
 
 		return false;// peer instanceof LightweightPeer;
 	}
@@ -6683,7 +6683,7 @@ public abstract class Component implements ImageObserver/*
 
 	public boolean isWindowOrJSApplet() {
 		return ((JSComponent) this).秘winOrApplet;
-//		// SwingJS treating embedded applet as window here
+//		// SwingJS treating embedded applet as window c
 //		return this instanceof Window || this instanceof JSApplet;
 	}
 

@@ -128,7 +128,7 @@ public class JSLabelUI extends JSLightweightUI {
 	public Dimension getPreferredSize(JComponent jc) {
 		c = this.jc = jc; // renderer issue 
 		updateDOMNode();
-		return (isAWT ? getMinimumSizePeer(jc, label, false)
+		return (isAWT ? getMinimumSizePeer(jc, label, true)
 				: label == null ? super.getPreferredSize(jc)
 						: JSGraphicsUtils.getPreferredButtonSize(((AbstractButton) jc),
 								((AbstractButton) jc).getIconTextGap()));

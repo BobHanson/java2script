@@ -23,14 +23,13 @@ import swingjs.api.js.JSInterface;
 public class Resizer {
 
 	private final static String[] defaultResizerNodeStyles = new String[] {
-//			"background-color", "red", 
 			 "z-index", "1000002",
 			 "cursor", "nwse-resize",
 			   "width", "30px",
 			   "height", "30px",
 			   "margin-left", "-15px",
 			   "margin-top", "-15px",					
-			   "background-image", "linear-gradient(red, red)",
+			   //"background-image", "linear-gradient(red, red)",
 			   "background-repeat", "no-repeat",
 			   "background-position", "center",
 			   "background-size", "10px 10px"

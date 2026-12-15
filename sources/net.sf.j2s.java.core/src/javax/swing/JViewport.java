@@ -437,49 +437,54 @@ public class JViewport extends JComponent implements JSComponent.A2SComponentWra
      * is the synchronous version of a <code>revalidate</code>.
      */
     private void validateView() {
-        Component validateRoot = null;
+        Component validateRoot = SwingUtilities.getValidateRoot(this, false);
 
-        /* Find the first JComponent ancestor of this component whose
-         * isValidateRoot() method returns true.
-         */
-        for(Component c = this; c != null; c = c.getParent()) {
-            if ((c instanceof CellRendererPane) || !c.isLightweight()){//(c.getPeer() == null)) {
-                return;
-            }
-            if ((c instanceof JComponent) &&
-                (((JComponent)c).isValidateRoot())) {
-                validateRoot = c;
-                break;
-            }
-        }
-
-        // If no validateRoot, nothing to validate from.
         if (validateRoot == null) {
             return;
         }
 
-        // Make sure all ancestors are visible.
-        Component root = null;
-
-        for(Component c = validateRoot; c != null; c = c.getParent()) {
-            // We don't check isVisible here, otherwise if the component
-            // is contained in something like a JTabbedPane when the
-            // component is made visible again it won't have scrolled
-            // to the correct location.
-            if (!c.isLightweight()) {
-                return;
-            }
-            if (c.isWindowOrJSApplet()) {
-                root = c;
-                break;
-            }
-        }
-
-        // Make sure there is a Window ancestor.
-        if (root == null) {
-            return;
-        }
-
+//        Component validateRoot = null;
+//        /* Find the first JComponent ancestor of this component whose
+//         * isValidateRoot() method returns true.
+//         */
+//        for(Component c = this; c != null; c = c.getParent()) {
+//            if ((c instanceof CellRendererPane) || c.isLightweight()){//(c.getPeer() == null)) {
+//                return;
+//            }
+//            if ((c instanceof JComponent) &&
+//                (((JComponent)c).isValidateRoot())) {
+//                validateRoot = c;
+//                break;
+//            }
+//        }
+//
+//        // If no validateRoot, nothing to validate from.
+//        if (validateRoot == null) {
+//            return;
+//        }
+//
+//        // Make sure all ancestors are visible.
+//        Component root = null;
+//
+//        for(Component c = validateRoot; c != null; c = c.getParent()) {
+//            // We don't check isVisible here, otherwise if the component
+//            // is contained in something like a JTabbedPane when the
+//            // component is made visible again it won't have scrolled
+//            // to the correct location.
+//            if (!c.isLightweight()) {
+//                return;
+//            }
+//            if (c.isWindowOrJSApplet()) {
+//                root = c;
+//                break;
+//            }
+//        }
+//
+//        // Make sure there is a Window ancestor.
+//        if (root == null) {
+//            return;
+//        }
+//
         // Validate the root.
         validateRoot.validate();
 
@@ -1117,6 +1122,7 @@ public class JViewport extends JComponent implements JSComponent.A2SComponentWra
 //				{
 					// The visible region is dirty, no point in doing copyArea
 					view.setLocation(newX, newY);
+					// SwingJS not relevant
 					repaintAll = false;
 //				}
 //			} else {

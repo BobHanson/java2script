@@ -1505,7 +1505,11 @@ public class JSListUI extends JSLightweightUI //true, but unnecessary implements
 		}
 
 		columnCount = 1;
-		getSwingJSListActualSize(fixedCellWidth, fixedCellHeight);
+		boolean newDims = getSwingJSListActualSize(fixedCellWidth, fixedCellHeight);
+		if (newDims && isAWT &&jc.isValid() && scrollPaneUI != null) {
+			// without this (at least AWT) list may not properly update
+			jc.invalidate();
+		};
 		if (layoutOrientation != JList.VERTICAL) {
 			updateHorizontalLayoutState(fixedCellWidth, fixedCellHeight);
 			cellHeights = null;
@@ -1526,14 +1530,16 @@ public class JSListUI extends JSLightweightUI //true, but unnecessary implements
 				fixedCellHeight);
 	}
 
-	private void getSwingJSListActualSize(int fixedCellWidth, int fixedCellHeight) {
+	private boolean getSwingJSListActualSize(int fixedCellWidth, int fixedCellHeight) {
 		if (layoutOrientation != JList.VERTICAL) {
 			getWrappedListDimensions(list.getModel().getSize(), fixedCellWidth,
 					fixedCellHeight);
 		}
 		Dimension d = getListDimensions();
+		boolean ret = (jsActualWidth != d.width || jsActualHeight != d.height);
 		jsActualWidth = d.width;
 		jsActualHeight = d.height;
+		return ret;
 	}
 
 	private void getWrappedListDimensions(int visRows, int fixedCellWidth,
