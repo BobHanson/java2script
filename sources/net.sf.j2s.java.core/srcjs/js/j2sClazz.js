@@ -5830,7 +5830,7 @@ Double.isNaN$D = Double.prototype.isNaN$D = Float.isNaN$F;
 
 Float.prototype.hashCode$ = function() {this._hashcode || (this._hashcode = new String("F\u79d8" + this.valueOf()).hashCode$())}
 Double.prototype.hashCode$ = function() {this._hashcode || (this._hashcode = new String("D\u79d8" + this.valueOf()).hashCode$())}
-Double.isInfinite$D = Float.isInfinite$F;
+Double.isInfinite$D = Float.isInfinite$F = function(n) { return n==n && !Number.isFinite(n)};
 Double.isFinite$D = Float.isFinite$F = Number.isFinite;
 Double.prototype.isInfinite$ = Float.prototype.isInfinite$;
 Double.prototype.isFinite$ = Float.prototype.isFinite$;
