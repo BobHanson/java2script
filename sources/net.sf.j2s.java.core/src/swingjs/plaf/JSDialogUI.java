@@ -56,6 +56,18 @@ public class JSDialogUI extends JSFrameUI implements DialogPeer {
 		if (b) {
 			setComponentFocus();
 		}
+		if (!b) {
+			J2S.releaseMouse(domNode);
+			javax.swing.SwingUtilities.invokeLater(() -> {
+				if (frame == null || jc.isVisible())
+					return;
+				javax.swing.MenuSelectionManager.defaultManager().clearSelectedPath();
+				frame.toFront();
+				frame.requestFocus();
+				frame.repaint();
+			});
+
+		}
 		
 	}
 

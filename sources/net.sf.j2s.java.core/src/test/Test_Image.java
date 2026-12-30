@@ -54,6 +54,10 @@ public class Test_Image extends Test_ {
 	}
 
 	public static void main(String[] args) {
+		
+		System.out.println(Math.floorDiv((long) -10, 3));
+		System.out.println(Math.floorMod((long) -10, 3));
+		
 		testPacked();  
 		testSource();
 		testGray();

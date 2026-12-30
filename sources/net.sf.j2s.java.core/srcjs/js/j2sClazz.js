@@ -7,6 +7,7 @@
 
 // Google closure compiler cannot handle Clazz.new or Clazz.super
 
+// BH 2026.12.29 Adds more numerical Java 8 methods Double/Float.isFinite(), Double.isFinite(double), Float.isFinite(float)
 // WC 2026.09.10 AI fixing	return Long.$sub(a,Long.$mul(Long.$div(a,n),n));
 // BH 2026.06.16 fixing x.replace(y,"...$...") not working properly
 // BH 2025.10.16 minimizing missing package.js message
@@ -3841,6 +3842,8 @@ Math.floorDiv || (Math.floorDiv = function(x,y) {
 
 Math.floorMod || (Math.floorMod = function(x,y) { return x - Math.floorDiv(x, y) * y; })
 
+// note that the above methods work for integers with no added $I
+
 // 
 Math.log10||(Math.log10=function(a){return Math.log(a)/Math.E});
 
@@ -5757,8 +5760,15 @@ return num == num && !Number.isFinite(num);
 m$(Float,"isInfinite$",
 function(){
 	var v = this.valueOf();
-return v == v && !Number.isFinite(this.valueOf());
+return v == v && !Number.isFinite(v);
 });
+
+m$(Float,"isFinite$",
+function(){
+return Number.isFinite(this.valueOf());
+});
+
+
 
 m$(Float,"equals$O",
 function(s){
@@ -5820,8 +5830,11 @@ Double.isNaN$D = Double.prototype.isNaN$D = Float.isNaN$F;
 
 Float.prototype.hashCode$ = function() {this._hashcode || (this._hashcode = new String("F\u79d8" + this.valueOf()).hashCode$())}
 Double.prototype.hashCode$ = function() {this._hashcode || (this._hashcode = new String("D\u79d8" + this.valueOf()).hashCode$())}
-Double.isInfinite$D = Double.prototype.isInfinite$D = Float.isInfinite$F;
+Double.isInfinite$D = Float.isInfinite$F;
+Double.isFinite$D = Float.isFinite$F = Number.isFinite;
 Double.prototype.isInfinite$ = Float.prototype.isInfinite$;
+Double.prototype.isFinite$ = Float.prototype.isFinite$;
+
 
 m$(Double,"parseDouble$S",
 function(s){

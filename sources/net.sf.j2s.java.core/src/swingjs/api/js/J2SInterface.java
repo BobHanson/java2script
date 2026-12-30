@@ -96,5 +96,7 @@ public interface J2SInterface {
 
 	void setSaveFileSafelyFunction(String filePath, String mediaType);
 
+	void releaseMouse(DOMNode domNode);
+
 }
 
