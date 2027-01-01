@@ -31,6 +31,7 @@ import j2s.CorePlugin;
 // TODO: superclass inheritance for JAXB XmlAccessorType
 // TODO: Transpiler bug allows static String name, but JavaScript function().name is read-only and will be "clazz"
 
+//BH 2026.12.31 -- 5.0.1-v8 adds optimization of synthetic accessor "($_$=this.b$["..."]).apply($_$,...)
 //BH 2025.03.21 -- 5.0.1-v7 adds @j2sAlias with no name as "strip $"; multiple signatures distinguished with multiple $ appended, starting with "$$"
 //BH 2025.03.21 -- 5.0.1-v7 adds @j2sExport equivalent to @j2sAlias for all public methods
 //BH 2025.03.05 -- 5.0.1-v6 adds native interface methods for WASM
@@ -419,8 +420,8 @@ public class Java2ScriptVisitor extends ASTVisitor {
 		class_localType = parent.class_localType;
 
 		class_noLongExact = parent.class_noLongExact;
-
-		// xml annotations are handled a little differently -- one per top level
+		
+			// xml annotations are handled a little differently -- one per top level
 
 		this$0Name = parent.class_fullName;
 		innerNode = node;
@@ -1498,6 +1499,8 @@ public class Java2ScriptVisitor extends ASTVisitor {
 				|| class_localType == LAMBDA_EXPRESSION));
 
 		String bname = (needBname ? getThisRefOrSyntheticReference(javaQualifier, declaringClass, null) : null);
+		String bcount = null;
+
 		// add the qualifier
 		int pt = buffer.length();
 		String declaringClassJavaClassName = getUnreplacedJavaClassNameQualified(declaringClass);
@@ -1512,6 +1515,10 @@ public class Java2ScriptVisitor extends ASTVisitor {
 		} else if (expression == null) {
 			doLogMethodCalled = false;
 			if (bname != null) {
+				bcount = getBcount(bname);
+				if (bcount != null) {
+					bname = "(" + bcount + "=" + bname + ")";
+				}
 				buffer.append(bname).append(".");
 			} else if (!isStatic) {
 				buffer.append("this.");
@@ -1521,7 +1528,6 @@ public class Java2ScriptVisitor extends ASTVisitor {
 				buffer.append("await Clazz.Thread.");
 			} else {
 				buffer.append(getFinalClazzLoadI$Reference(declaringClass, null, true, false)).append(".");
-
 			}
 		} else {
 			appendFinalMethodQualifier(expression, declaringClass, bname,
@@ -1612,7 +1618,7 @@ public class Java2ScriptVisitor extends ASTVisitor {
 				// all private calls are made to var p$x
 
 				buffer.append(".apply(");
-				appendFinalMethodQualifier(expression, declaringClass, bname, FINAL_CACHE);
+				appendFinalMethodQualifier(expression, declaringClass, (bcount == null ? bname : bcount), FINAL_CACHE);
 				buffer.append(", [");
 				term = "])";
 			}
@@ -2980,6 +2986,7 @@ public class Java2ScriptVisitor extends ASTVisitor {
 			case 'j': // $j$ // [pt++] temp
 			case 'k': // $k$ // [3][pt++]
 			case 'l': // $l$ // [3][4][pt++]
+			case '_': // $_$ // ($_$=b$[....]).apply($_$,[...]
 				break;
 			}
 			added += ";\n";
@@ -4893,7 +4900,6 @@ public class Java2ScriptVisitor extends ASTVisitor {
 	private String getSyntheticReference(String className) {
 		b$count++;
 		return "this" + (className.equals("java.lang.Object") || className.equals("Object") ? ""
-				// : className.equals(this$0Name) ? ".this$0"
 				: ".b$['" + getFinalJ2SClassName(className, FINAL_RAW) + "']");
 	}
 
@@ -6210,6 +6216,13 @@ public class Java2ScriptVisitor extends ASTVisitor {
 	private void setNoLongExact(boolean b) {
 		log("J2S setting noLongExact for " + class_fullName);
 		class_noLongExact = b;
+	}
+	
+	private String getBcount(String bname) {
+		if (bname == null || bname.equals("this"))
+			return null;
+		trailingBuffer.addType("_");
+		return "$_$";
 	}
 
 	/**

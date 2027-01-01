@@ -26,11 +26,12 @@ public class CorePlugin extends Plugin {
 	 * the actual "x.y.z" version is specified in plugin.xml.
 	 * 
 	 */
-	public static String VERSION = "5.0.1-v7";
+	public static String VERSION = "5.0.1-v8";
 	
 	// if you change the x.x.x number, be sure to also indicate that in 
 	// j2sApplet.js and also (Bob only) update.bat, update-clean.bat
 
+ 	// BH 2026.12.31 -- 5.0.1-v8 adds optimization of synthetic accessor "this.b$["..."].apply(this.b$["..."],...)
 	// BH 2025.03.21 -- 5.0.1-v7 adds @j2sAlias with no name as "strip $"; multiple signatures distinguished with multiple $ appended, starting with "$$"
 	// BH 2025.03.21 -- 5.0.1-v7 adds @j2sExport equivalent to @j2sAlias for all public methods
 	// BH 2025.03.05 -- 5.0.1-v6 adds native interface methods for WASM

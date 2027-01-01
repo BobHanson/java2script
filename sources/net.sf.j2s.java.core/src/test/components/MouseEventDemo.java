@@ -242,13 +242,13 @@ public class MouseEventDemo extends JPanel implements MouseListener {
 			}
 			
 		});
+		addKeyBinding();
 //		blankArea.addMouseListener(this);
 //		addMouseListener(this);
 //		setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 	}
 
 	void addKeyBinding() {
-		addKeyBinding(KeyStroke.getKeyStroke('C'));
 		addKeyBinding(KeyStroke.getKeyStroke('c'));
 	}
 
@@ -261,7 +261,7 @@ public class MouseEventDemo extends JPanel implements MouseListener {
 		this.getActionMap().put("clear", new AbstractAction() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				System.out.println("CLEAR");
+				System.out.println("CLEAR"+ " " + e);
 				textArea.setText("");
 				log("");
 			}
